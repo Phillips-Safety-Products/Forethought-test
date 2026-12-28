@@ -20,8 +20,10 @@ except ValueError:
 output.mkdir(exist_ok=True)
 copyfile(root / "index.html", output / "index.html")
 
-for workflow_tag in ("phillips-safety", "rx-safety"):
-    filename = f"{workflow_tag}.html"
+for filename, workflow_tag in (
+    ("phillips-safety.html", "phillips-forethought-chat"),
+    ("rx-safety.html", "rx-forethought-chat"),
+):
     page_url = escape(f"{base_url}/{filename}", quote=True)
     widget = f'''<noscript>Enable JavaScript to open the Forethought chat.</noscript>
     <script
